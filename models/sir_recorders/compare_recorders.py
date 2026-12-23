@@ -75,7 +75,7 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
-    with tempfile.TemporaryDirectory() as tmpdir:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmpdir:
         results = {
             name: run(factory, args.steps, args.seed)
             for name, factory in recorder_factories(Path(tmpdir)).items()
